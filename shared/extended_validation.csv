@@ -1,0 +1,18 @@
+project,check,status,detail
+3,Foreign keys FactSegment.MonthDate,PASS,
+3,One-side cardinality DimDate.Date,PASS,
+3,Foreign keys FactSegment.CarrierID,PASS,
+3,One-side cardinality DimCarrier.CarrierID,PASS,
+3,Foreign keys FactSegment.RouteKey,PASS,
+3,One-side cardinality DimRoute.RouteKey,PASS,
+3,Report field and measure references,PASS,54 references; missing=[]
+3,All visual bounds within canvas,PASS,[]
+3,Relocated CSV ReportNotes,PASS,"rows=9; Python path/read check, not Power Query execution"
+3,Relocated CSV FactSegment,PASS,"rows=236326; Python path/read check, not Power Query execution"
+3,Relocated CSV DimDate,PASS,"rows=1096; Python path/read check, not Power Query execution"
+3,Relocated CSV CapacityScenario,PASS,"rows=5; Python path/read check, not Power Query execution"
+3,Relocated CSV DimCarrier,PASS,"rows=147; Python path/read check, not Power Query execution"
+3,Relocated CSV DimRoute,PASS,"rows=5503; Python path/read check, not Power Query execution"
+3,Every imported table has relocated source,PASS,6
+3,GoogleSQL offline parser,PASS,28 statements; unsupported=[]; errors=[]; no BigQuery dry run/execution
+3,Filter reconciliation: carrier-month weighted capacity,PASS,4574 groups x 4 additive totals; network ratios recomputed from sums

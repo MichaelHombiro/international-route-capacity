@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "International traffic"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f5b84310-9957-5afc-b97c-21154923715e"
+  }
+}

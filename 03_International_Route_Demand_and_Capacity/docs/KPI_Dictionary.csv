@@ -1,0 +1,19 @@
+name,expression,formatString,description,displayFolder
+Passenger segments,SUM(FactSegment[Passengers]),"#,0","Observed passengers carried on non-stop segments, not unique travellers or unconstrained demand.",KPIs
+Available seats,SUM(FactSegment[Seats]),"#,0",Period total seats; never multiplied by departures.,KPIs
+Departures performed,SUM(FactSegment[DeparturesPerformed]),"#,0",Source period total departures performed.,KPIs
+Seat utilization,"DIVIDE([Passenger segments],[Available seats])",0.0%,Ratio of period passenger totals to period seat totals; never an average of row percentages.,KPIs
+Distance weighted load factor,"DIVIDE(SUM(FactSegment[PassengerMiles]),SUM(FactSegment[SeatMiles]))",0.0%,Passenger miles / available seat miles using statute miles.,KPIs
+Source segment rows,COUNTROWS(FactSegment),"#,0",Records at full source segment grain after service/configuration scope filters.,Quality
+Zero seat rows,SUM(FactSegment[ZeroSeatsFlag]),"#,0",Rows with zero seats retained for transparency; zero aggregate denominator returns blank.,Quality
+Passenger segments prior year,"CALCULATE([Passenger segments],DATEADD(DimDate[Date],-1,YEAR))","#,0","Prior-year same calendar date selection. Use year/month slicers, not arbitrary individual-day ranges.",KPIs
+Available seats prior year,"CALCULATE([Available seats],DATEADD(DimDate[Date],-1,YEAR))","#,0",Prior-year seats for identical selected calendar months.,KPIs
+Comparable month count,"VAR CurrentMonths=VALUES(FactSegment[MonthDate]) RETURN SUMX(CurrentMonths,VAR PriorMonth=EDATE(FactSegment[MonthDate],-12) RETURN IF(CALCULATE(COUNTROWS(FactSegment),REMOVEFILTERS(DimDate),REMOVEFILTERS(FactSegment[MonthDate]),TREATAS({PriorMonth},FactSegment[MonthDate]))>0,1,0))","#,0",Counts selected months with records in prior-year scope. Missing carrier-route months prevent a full-period growth value.,Quality
+Passenger growth YoY,"IF([Comparable month count]=DISTINCTCOUNT(FactSegment[MonthDate]) && [Comparable month count]>0,DIVIDE([Passenger segments]-[Passenger segments prior year],[Passenger segments prior year]))",0.0%,Same-month traffic growth; blank if prior-period records are incomplete in the selected carrier-route scope.,KPIs
+Seat growth YoY,"IF([Comparable month count]=DISTINCTCOUNT(FactSegment[MonthDate]) && [Comparable month count]>0,DIVIDE([Available seats]-[Available seats prior year],[Available seats prior year]))",0.0%,Same-month seat growth with comparable-period coverage guard.,KPIs
+Scenario capacity change,"SELECTEDVALUE(CapacityScenario[CapacityChange],0)",+0%;-0%;0%,"Disconnected, explicitly hypothetical seat-capacity change; default zero.",Scenario
+Scenario seats,[Available seats] * (1+[Scenario capacity change]),"#,0",Hypothetical seats; no forecast of traffic response.,Scenario
+Scenario utilization,"DIVIDE([Passenger segments],[Scenario seats])",0.0%,Assumes unchanged observed passenger segments. Values above 100% flag infeasible capacity.,Scenario
+Scenario capacity gap,[Scenario seats]-[Passenger segments],"#,0",Hypothetical available seats minus observed passengers; not a sales forecast.,Scenario
+Scenario feasibility,"IF([Scenario utilization]>1,""Infeasible at unchanged traffic"",""Arithmetic capacity sufficient; demand response unknown"")",,Capacity arithmetic only; no profit or schedule recommendation.,Scenario
+Capacity title,"""Demand served and capacity | "" & SELECTEDVALUE(DimCarrier[CarrierName],""all carriers"")",,Dynamic title naming current comparison universe.,Formatting

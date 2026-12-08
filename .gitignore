@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.pbi/
+**/.pbi/
+**/data/raw/
+**/data/model/
+**/data/cloud/
+source_refresh/
+download_cache/
+*.pbix
+*.zip

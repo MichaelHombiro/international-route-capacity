@@ -1,0 +1,465 @@
+{
+  "3": {
+    "passengers": 752488096,
+    "seats": 917567402,
+    "departures": 4733701,
+    "utilization": 0.8200902673305737,
+    "load_factor": 0.8249022362989009,
+    "raw_rows": 323489,
+    "model_rows": 236326,
+    "excluded_rows": 87163,
+    "qr_rows": 887,
+    "qatar_yearly": [
+      {
+        "YEAR": 2023,
+        "Passengers": 2878520.0,
+        "Seats": 3213642.0,
+        "Departures": 9480.0,
+        "Rows": 284,
+        "Utilization": 0.8957189382015794
+      },
+      {
+        "YEAR": 2024,
+        "Passengers": 3402877.0,
+        "Seats": 3740012.0,
+        "Departures": 10948.0,
+        "Rows": 264,
+        "Utilization": 0.9098572410997612
+      },
+      {
+        "YEAR": 2025,
+        "Passengers": 3220140.0,
+        "Seats": 3523816.0,
+        "Departures": 10696.0,
+        "Rows": 339,
+        "Utilization": 0.9138218340571699
+      }
+    ],
+    "qatar_monthly": [
+      {
+        "YEAR": 2023,
+        "MONTH": 1,
+        "Passengers": 229890.0,
+        "Seats": 262438.0,
+        "Utilization": 0.8759783263094522
+      },
+      {
+        "YEAR": 2023,
+        "MONTH": 2,
+        "Passengers": 210429.0,
+        "Seats": 245130.0,
+        "Utilization": 0.8584383796352956
+      },
+      {
+        "YEAR": 2023,
+        "MONTH": 3,
+        "Passengers": 241559.0,
+        "Seats": 279066.0,
+        "Utilization": 0.8655981022410469
+      },
+      {
+        "YEAR": 2023,
+        "MONTH": 4,
+        "Passengers": 228872.0,
+        "Seats": 267193.0,
+        "Utilization": 0.8565793265542136
+      },
+      {
+        "YEAR": 2023,
+        "MONTH": 5,
+        "Passengers": 248251.0,
+        "Seats": 278605.0,
+        "Utilization": 0.8910500529423377
+      },
+      {
+        "YEAR": 2023,
+        "MONTH": 6,
+        "Passengers": 244983.0,
+        "Seats": 269904.0,
+        "Utilization": 0.9076671705495287
+      },
+      {
+        "YEAR": 2023,
+        "MONTH": 7,
+        "Passengers": 251819.0,
+        "Seats": 270134.0,
+        "Utilization": 0.9322003153990241
+      },
+      {
+        "YEAR": 2023,
+        "MONTH": 8,
+        "Passengers": 257877.0,
+        "Seats": 270204.0,
+        "Utilization": 0.9543789137096416
+      },
+      {
+        "YEAR": 2023,
+        "MONTH": 9,
+        "Passengers": 237671.0,
+        "Seats": 265176.0,
+        "Utilization": 0.896276435273177
+      },
+      {
+        "YEAR": 2023,
+        "MONTH": 10,
+        "Passengers": 239970.0,
+        "Seats": 269312.0,
+        "Utilization": 0.8910483008555133
+      },
+      {
+        "YEAR": 2023,
+        "MONTH": 11,
+        "Passengers": 236683.0,
+        "Seats": 265590.0,
+        "Utilization": 0.8911593056967506
+      },
+      {
+        "YEAR": 2023,
+        "MONTH": 12,
+        "Passengers": 250516.0,
+        "Seats": 270890.0,
+        "Utilization": 0.9247886596035291
+      },
+      {
+        "YEAR": 2024,
+        "MONTH": 1,
+        "Passengers": 285288.0,
+        "Seats": 305686.0,
+        "Utilization": 0.9332713961385213
+      },
+      {
+        "YEAR": 2024,
+        "MONTH": 2,
+        "Passengers": 258636.0,
+        "Seats": 290156.0,
+        "Utilization": 0.8913687809316367
+      },
+      {
+        "YEAR": 2024,
+        "MONTH": 3,
+        "Passengers": 280149.0,
+        "Seats": 310962.0,
+        "Utilization": 0.9009107222104309
+      },
+      {
+        "YEAR": 2024,
+        "MONTH": 4,
+        "Passengers": 270691.0,
+        "Seats": 305256.0,
+        "Utilization": 0.8867671724716304
+      },
+      {
+        "YEAR": 2024,
+        "MONTH": 5,
+        "Passengers": 304791.0,
+        "Seats": 335476.0,
+        "Utilization": 0.9085329501961392
+      },
+      {
+        "YEAR": 2024,
+        "MONTH": 6,
+        "Passengers": 296793.0,
+        "Seats": 319404.0,
+        "Utilization": 0.9292087763459443
+      },
+      {
+        "YEAR": 2024,
+        "MONTH": 7,
+        "Passengers": 303186.0,
+        "Seats": 331403.0,
+        "Utilization": 0.9148559306946528
+      },
+      {
+        "YEAR": 2024,
+        "MONTH": 8,
+        "Passengers": 309479.0,
+        "Seats": 332972.0,
+        "Utilization": 0.9294445178573574
+      },
+      {
+        "YEAR": 2024,
+        "MONTH": 9,
+        "Passengers": 279124.0,
+        "Seats": 319300.0,
+        "Utilization": 0.8741747572815534
+      },
+      {
+        "YEAR": 2024,
+        "MONTH": 10,
+        "Passengers": 273711.0,
+        "Seats": 303274.0,
+        "Utilization": 0.9025204930195138
+      },
+      {
+        "YEAR": 2024,
+        "MONTH": 11,
+        "Passengers": 257741.0,
+        "Seats": 283745.0,
+        "Utilization": 0.9083543322349292
+      },
+      {
+        "YEAR": 2024,
+        "MONTH": 12,
+        "Passengers": 283288.0,
+        "Seats": 302378.0,
+        "Utilization": 0.9368671001197177
+      },
+      {
+        "YEAR": 2025,
+        "MONTH": 1,
+        "Passengers": 285423.0,
+        "Seats": 299412.0,
+        "Utilization": 0.9532784257144002
+      },
+      {
+        "YEAR": 2025,
+        "MONTH": 2,
+        "Passengers": 255030.0,
+        "Seats": 277744.0,
+        "Utilization": 0.91821965551011
+      },
+      {
+        "YEAR": 2025,
+        "MONTH": 3,
+        "Passengers": 270400.0,
+        "Seats": 297480.0,
+        "Utilization": 0.9089686701627
+      },
+      {
+        "YEAR": 2025,
+        "MONTH": 4,
+        "Passengers": 260331.0,
+        "Seats": 282353.0,
+        "Utilization": 0.9220054329155348
+      },
+      {
+        "YEAR": 2025,
+        "MONTH": 5,
+        "Passengers": 270878.0,
+        "Seats": 305893.0,
+        "Utilization": 0.885531868986868
+      },
+      {
+        "YEAR": 2025,
+        "MONTH": 6,
+        "Passengers": 263335.0,
+        "Seats": 295176.0,
+        "Utilization": 0.89212876385614
+      },
+      {
+        "YEAR": 2025,
+        "MONTH": 7,
+        "Passengers": 288556.0,
+        "Seats": 304759.0,
+        "Utilization": 0.946833399505839
+      },
+      {
+        "YEAR": 2025,
+        "MONTH": 8,
+        "Passengers": 284601.0,
+        "Seats": 306339.0,
+        "Utilization": 0.9290393975301872
+      },
+      {
+        "YEAR": 2025,
+        "MONTH": 9,
+        "Passengers": 242496.0,
+        "Seats": 286607.0,
+        "Utilization": 0.8460923843451137
+      },
+      {
+        "YEAR": 2025,
+        "MONTH": 10,
+        "Passengers": 264510.0,
+        "Seats": 294763.0,
+        "Utilization": 0.8973650017132409
+      },
+      {
+        "YEAR": 2025,
+        "MONTH": 11,
+        "Passengers": 260481.0,
+        "Seats": 282144.0,
+        "Utilization": 0.9232200578428037
+      },
+      {
+        "YEAR": 2025,
+        "MONTH": 12,
+        "Passengers": 274099.0,
+        "Seats": 291146.0,
+        "Utilization": 0.9414486202798595
+      }
+    ],
+    "qatar_routes_2025": [
+      {
+        "ORIGIN": "DOH",
+        "DEST": "JFK",
+        "Passengers": 297760.0,
+        "Seats": 321368.0,
+        "Utilization": 0.9265390455801449
+      },
+      {
+        "ORIGIN": "JFK",
+        "DEST": "DOH",
+        "Passengers": 289973.0,
+        "Seats": 321368.0,
+        "Utilization": 0.902308257200468
+      },
+      {
+        "ORIGIN": "DOH",
+        "DEST": "DFW",
+        "Passengers": 217908.0,
+        "Seats": 229204.0,
+        "Utilization": 0.950716392384077
+      },
+      {
+        "ORIGIN": "DFW",
+        "DEST": "DOH",
+        "Passengers": 215811.0,
+        "Seats": 229204.0,
+        "Utilization": 0.9415673373937627
+      },
+      {
+        "ORIGIN": "IAD",
+        "DEST": "DOH",
+        "Passengers": 175719.0,
+        "Seats": 191819.0,
+        "Utilization": 0.9160667087201998
+      },
+      {
+        "ORIGIN": "DOH",
+        "DEST": "IAD",
+        "Passengers": 174574.0,
+        "Seats": 191719.0,
+        "Utilization": 0.9105722437525754
+      },
+      {
+        "ORIGIN": "DOH",
+        "DEST": "MIA",
+        "Passengers": 161182.0,
+        "Seats": 178566.0,
+        "Utilization": 0.9026466404578699
+      },
+      {
+        "ORIGIN": "MIA",
+        "DEST": "DOH",
+        "Passengers": 159457.0,
+        "Seats": 178566.0,
+        "Utilization": 0.8929863467849423
+      },
+      {
+        "ORIGIN": "DOH",
+        "DEST": "ORD",
+        "Passengers": 122049.0,
+        "Seats": 129621.0,
+        "Utilization": 0.9415835397042146
+      },
+      {
+        "ORIGIN": "ORD",
+        "DEST": "DOH",
+        "Passengers": 121547.0,
+        "Seats": 129267.0,
+        "Utilization": 0.9402786480694996
+      },
+      {
+        "ORIGIN": "SEA",
+        "DEST": "DOH",
+        "Passengers": 120055.0,
+        "Seats": 129953.0,
+        "Utilization": 0.9238340015236278
+      },
+      {
+        "ORIGIN": "DOH",
+        "DEST": "LAX",
+        "Passengers": 111027.0,
+        "Seats": 121757.0,
+        "Utilization": 0.9118736499749501
+      },
+      {
+        "ORIGIN": "DOH",
+        "DEST": "SEA",
+        "Passengers": 110451.0,
+        "Seats": 129953.0,
+        "Utilization": 0.8499303594376428
+      },
+      {
+        "ORIGIN": "LAX",
+        "DEST": "DOH",
+        "Passengers": 109712.0,
+        "Seats": 121757.0,
+        "Utilization": 0.9010734495757944
+      },
+      {
+        "ORIGIN": "DOH",
+        "DEST": "SFO",
+        "Passengers": 108181.0,
+        "Seats": 120166.0,
+        "Utilization": 0.900262969558777
+      },
+      {
+        "ORIGIN": "SFO",
+        "DEST": "DOH",
+        "Passengers": 107713.0,
+        "Seats": 120230.0,
+        "Utilization": 0.8958912085170091
+      },
+      {
+        "ORIGIN": "DOH",
+        "DEST": "ATL",
+        "Passengers": 107205.0,
+        "Seats": 118487.0,
+        "Utilization": 0.9047828031767198
+      },
+      {
+        "ORIGIN": "IAH",
+        "DEST": "DOH",
+        "Passengers": 107196.0,
+        "Seats": 117584.0,
+        "Utilization": 0.9116546468907334
+      },
+      {
+        "ORIGIN": "ATL",
+        "DEST": "DOH",
+        "Passengers": 107193.0,
+        "Seats": 118487.0,
+        "Utilization": 0.9046815262433854
+      },
+      {
+        "ORIGIN": "DOH",
+        "DEST": "IAH",
+        "Passengers": 106424.0,
+        "Seats": 117584.0,
+        "Utilization": 0.9050891277724861
+      },
+      {
+        "ORIGIN": "BOS",
+        "DEST": "DOH",
+        "Passengers": 94816.0,
+        "Seats": 103578.0,
+        "Utilization": 0.9154067466064222
+      },
+      {
+        "ORIGIN": "DOH",
+        "DEST": "BOS",
+        "Passengers": 94187.0,
+        "Seats": 103578.0,
+        "Utilization": 0.9093340284616425
+      }
+    ],
+    "zero_seat_rows": 246,
+    "carrier_label_changes": 0,
+    "qr_2025_us_airports": [
+      "ATL",
+      "BOS",
+      "DFW",
+      "DOH",
+      "IAD",
+      "IAH",
+      "JFK",
+      "LAX",
+      "MIA",
+      "ORD",
+      "SEA",
+      "SFO"
+    ]
+  }
+}

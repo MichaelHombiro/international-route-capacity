@@ -1,0 +1,90 @@
+table DimRoute
+	lineageTag: 6b01c367-a16c-5af0-8ccf-4d4886acc343
+
+	column 'RouteKey'
+		dataType: string
+		lineageTag: d09f020e-9eba-542b-a1d5-5c91edaaa063
+		summarizeBy: none
+		sourceColumn: RouteKey
+		isKey
+		isHidden
+
+	column 'OriginAirportID'
+		dataType: int64
+		lineageTag: ef2e29b1-8285-5044-ace7-724b4dee5ba6
+		summarizeBy: none
+		sourceColumn: OriginAirportID
+		isHidden
+
+	column 'Origin'
+		dataType: string
+		lineageTag: 2b0cec93-2ed1-5b87-86c7-58a9582e4efb
+		summarizeBy: none
+		sourceColumn: Origin
+
+	column 'OriginCity'
+		dataType: string
+		lineageTag: b6d316ef-ca35-52b8-8f93-ebfec8540a29
+		summarizeBy: none
+		sourceColumn: OriginCity
+
+	column 'OriginCountry'
+		dataType: string
+		lineageTag: 78b439e1-7598-5900-bfe2-3328b370402b
+		summarizeBy: none
+		sourceColumn: OriginCountry
+
+	column 'DestinationAirportID'
+		dataType: int64
+		lineageTag: 223f239e-68ff-58fb-8b58-f295d14fc6f8
+		summarizeBy: none
+		sourceColumn: DestinationAirportID
+		isHidden
+
+	column 'Destination'
+		dataType: string
+		lineageTag: fc29376d-9b77-541e-8ec8-e4d1abd62321
+		summarizeBy: none
+		sourceColumn: Destination
+
+	column 'DestinationCity'
+		dataType: string
+		lineageTag: 2a6489ee-a052-5ddc-a563-715b58825906
+		summarizeBy: none
+		sourceColumn: DestinationCity
+
+	column 'DestinationCountry'
+		dataType: string
+		lineageTag: 60130852-66a3-54aa-af2b-3142f92a27ea
+		summarizeBy: none
+		sourceColumn: DestinationCountry
+
+	column 'Route'
+		dataType: string
+		lineageTag: e70704d1-ecc8-5473-adbe-b4f5b76a0622
+		summarizeBy: none
+		sourceColumn: Route
+
+	column 'Direction'
+		dataType: string
+		lineageTag: ed19bf99-52c3-5ad3-adce-a194ea78f7ae
+		summarizeBy: none
+		sourceColumn: Direction
+
+	column 'DohaRoute'
+		dataType: string
+		lineageTag: 69f60185-af4b-566b-ba4c-75a02d8911e5
+		summarizeBy: none
+		sourceColumn: DohaRoute
+
+	partition DimRoute = m
+		mode: import
+		source =
+			let
+			    Root = if Text.Trim(DataRoot) = "" then error "Set the DataRoot parameter to the extracted portfolio folder before refreshing." else Text.TrimEnd(DataRoot, {"/", "\"}),
+			    Source = Csv.Document(File.Contents(Root & "/03_International_Route_Demand_and_Capacity/data/model/DimRoute.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+			    Typed = Table.TransformColumnTypes(Nulls, {{"RouteKey", type text}, {"OriginAirportID", Int64.Type}, {"Origin", type text}, {"OriginCity", type text}, {"OriginCountry", type text}, {"DestinationAirportID", Int64.Type}, {"Destination", type text}, {"DestinationCity", type text}, {"DestinationCountry", type text}, {"Route", type text}, {"Direction", type text}, {"DohaRoute", type text}}, "en-US")
+			in
+			    Typed

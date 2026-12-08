@@ -1,0 +1,233 @@
+table FactSegment
+	lineageTag: 4b62f9e8-470c-5f21-a1e8-f915311e226c
+
+	column 'SegmentKey'
+		dataType: string
+		lineageTag: 42c30044-5802-5570-a2d7-995213699a7e
+		summarizeBy: none
+		sourceColumn: SegmentKey
+		isKey
+		isHidden
+
+	column 'MonthDate'
+		dataType: dateTime
+		lineageTag: 02189a04-dd96-53ff-86eb-243602ab6c2f
+		summarizeBy: none
+		sourceColumn: MonthDate
+		formatString: yyyy-mm-dd
+
+	column 'CarrierID'
+		dataType: int64
+		lineageTag: 781a3afa-b17b-5ee2-a831-c8e61897d5c1
+		summarizeBy: none
+		sourceColumn: CarrierID
+		isHidden
+
+	column 'CarrierEntity'
+		dataType: string
+		lineageTag: 90129b67-f0fa-5ec7-a569-46a249850796
+		summarizeBy: none
+		sourceColumn: CarrierEntity
+
+	column 'RouteKey'
+		dataType: string
+		lineageTag: 7438c7e5-af9c-58a6-90a2-af84f9a2c844
+		summarizeBy: none
+		sourceColumn: RouteKey
+		isHidden
+
+	column 'AircraftType'
+		dataType: int64
+		lineageTag: 1ab108d4-30c5-57cc-83ba-20c8d4daeb36
+		summarizeBy: none
+		sourceColumn: AircraftType
+
+	column 'AircraftConfig'
+		dataType: int64
+		lineageTag: 3f879997-647e-515d-b6d5-0553501b7045
+		summarizeBy: none
+		sourceColumn: AircraftConfig
+
+	column 'ServiceClass'
+		dataType: string
+		lineageTag: 5f53036e-4274-5d2a-826b-4d40adba23ca
+		summarizeBy: none
+		sourceColumn: ServiceClass
+
+	column 'Passengers'
+		dataType: int64
+		lineageTag: f6d83d69-068c-5c0c-a2e8-9933f781eea8
+		summarizeBy: none
+		sourceColumn: Passengers
+
+	column 'Seats'
+		dataType: int64
+		lineageTag: c57c6c86-1fd8-55fc-9e07-c0da15a84f90
+		summarizeBy: none
+		sourceColumn: Seats
+
+	column 'DeparturesPerformed'
+		dataType: int64
+		lineageTag: ee1db19a-1403-5860-8998-083e004d8638
+		summarizeBy: none
+		sourceColumn: DeparturesPerformed
+
+	column 'DeparturesScheduled'
+		dataType: int64
+		lineageTag: a21dfb97-259a-51c2-b231-67d6f95d9328
+		summarizeBy: none
+		sourceColumn: DeparturesScheduled
+
+	column 'DistanceMiles'
+		dataType: double
+		lineageTag: 67c2359c-93df-5d86-b185-b8b153a1592b
+		summarizeBy: none
+		sourceColumn: DistanceMiles
+
+	column 'PassengerMiles'
+		dataType: double
+		lineageTag: 326c7a2a-d0ad-5486-8621-90c9a54a5a72
+		summarizeBy: none
+		sourceColumn: PassengerMiles
+
+	column 'SeatMiles'
+		dataType: double
+		lineageTag: b975ece4-27be-538e-ab67-ce5e7e75cd00
+		summarizeBy: none
+		sourceColumn: SeatMiles
+
+	column 'ZeroSeatsFlag'
+		dataType: int64
+		lineageTag: 8c4820f7-803b-512e-a0b4-fc01465dfcef
+		summarizeBy: none
+		sourceColumn: ZeroSeatsFlag
+
+	column 'SourceFile'
+		dataType: string
+		lineageTag: e4bc9a26-ab75-52f1-b1dc-fac977a3cda3
+		summarizeBy: none
+		sourceColumn: SourceFile
+
+	column 'SourceRow'
+		dataType: int64
+		lineageTag: 5eaedfb9-7b27-5577-bcbc-e3f74e81f779
+		summarizeBy: none
+		sourceColumn: SourceRow
+
+	/// Observed passengers carried on non-stop segments, not unique travellers or unconstrained demand.
+	measure 'Passenger segments' = SUM(FactSegment[Passengers])
+		lineageTag: a7f7ff96-26f6-5ae9-9703-fffa99748732
+		displayFolder: KPIs
+		formatString: #,0
+
+	/// Period total seats; never multiplied by departures.
+	measure 'Available seats' = SUM(FactSegment[Seats])
+		lineageTag: 1b0f0071-9d81-5639-b768-e6d7f39771c0
+		displayFolder: KPIs
+		formatString: #,0
+
+	/// Source period total departures performed.
+	measure 'Departures performed' = SUM(FactSegment[DeparturesPerformed])
+		lineageTag: 60163b5d-d6cd-5fb1-97a9-f3ffcd5487be
+		displayFolder: KPIs
+		formatString: #,0
+
+	/// Ratio of period passenger totals to period seat totals; never an average of row percentages.
+	measure 'Seat utilization' = DIVIDE([Passenger segments],[Available seats])
+		lineageTag: 4b6bb1ef-1f74-5196-afbe-f15323a00198
+		displayFolder: KPIs
+		formatString: 0.0%
+
+	/// Passenger miles / available seat miles using statute miles.
+	measure 'Distance weighted load factor' = DIVIDE(SUM(FactSegment[PassengerMiles]),SUM(FactSegment[SeatMiles]))
+		lineageTag: def46506-ef6d-5969-8729-b6eb1fcfccdd
+		displayFolder: KPIs
+		formatString: 0.0%
+
+	/// Records at full source segment grain after service/configuration scope filters.
+	measure 'Source segment rows' = COUNTROWS(FactSegment)
+		lineageTag: 42f8f24f-57e7-5d41-868d-bed9a1c7153b
+		displayFolder: Quality
+		formatString: #,0
+
+	/// Rows with zero seats retained for transparency; zero aggregate denominator returns blank.
+	measure 'Zero seat rows' = SUM(FactSegment[ZeroSeatsFlag])
+		lineageTag: 1f2b7e3f-16cf-5d81-9da6-7a9331dca2f7
+		displayFolder: Quality
+		formatString: #,0
+
+	/// Prior-year same calendar date selection. Use year/month slicers, not arbitrary individual-day ranges.
+	measure 'Passenger segments prior year' = CALCULATE([Passenger segments],DATEADD(DimDate[Date],-1,YEAR))
+		lineageTag: eedd4b89-4988-50d0-bbb5-7afdc437f6fe
+		displayFolder: KPIs
+		formatString: #,0
+
+	/// Prior-year seats for identical selected calendar months.
+	measure 'Available seats prior year' = CALCULATE([Available seats],DATEADD(DimDate[Date],-1,YEAR))
+		lineageTag: 0e10ff4d-043a-5668-a5a5-68e8f9a6e1e4
+		displayFolder: KPIs
+		formatString: #,0
+
+	/// Counts selected months with records in prior-year scope. Missing carrier-route months prevent a full-period growth value.
+	measure 'Comparable month count' = VAR CurrentMonths=VALUES(FactSegment[MonthDate]) RETURN SUMX(CurrentMonths,VAR PriorMonth=EDATE(FactSegment[MonthDate],-12) RETURN IF(CALCULATE(COUNTROWS(FactSegment),REMOVEFILTERS(DimDate),REMOVEFILTERS(FactSegment[MonthDate]),TREATAS({PriorMonth},FactSegment[MonthDate]))>0,1,0))
+		lineageTag: 62980376-06aa-5b60-b999-cc4a915fe436
+		displayFolder: Quality
+		formatString: #,0
+
+	/// Same-month traffic growth; blank if prior-period records are incomplete in the selected carrier-route scope.
+	measure 'Passenger growth YoY' = IF([Comparable month count]=DISTINCTCOUNT(FactSegment[MonthDate]) && [Comparable month count]>0,DIVIDE([Passenger segments]-[Passenger segments prior year],[Passenger segments prior year]))
+		lineageTag: bc4a3390-4084-5740-80b4-bd3556e27f29
+		displayFolder: KPIs
+		formatString: 0.0%
+
+	/// Same-month seat growth with comparable-period coverage guard.
+	measure 'Seat growth YoY' = IF([Comparable month count]=DISTINCTCOUNT(FactSegment[MonthDate]) && [Comparable month count]>0,DIVIDE([Available seats]-[Available seats prior year],[Available seats prior year]))
+		lineageTag: 75289dec-3af6-5789-b104-da624f84fcf7
+		displayFolder: KPIs
+		formatString: 0.0%
+
+	/// Disconnected, explicitly hypothetical seat-capacity change; default zero.
+	measure 'Scenario capacity change' = SELECTEDVALUE(CapacityScenario[CapacityChange],0)
+		lineageTag: cf198592-05ab-5f93-8f1e-1dc340dccc7d
+		displayFolder: Scenario
+		formatString: +0%;-0%;0%
+
+	/// Hypothetical seats; no forecast of traffic response.
+	measure 'Scenario seats' = [Available seats] * (1+[Scenario capacity change])
+		lineageTag: 8ea802db-884a-542a-8ea8-acb4fd7e8547
+		displayFolder: Scenario
+		formatString: #,0
+
+	/// Assumes unchanged observed passenger segments. Values above 100% flag infeasible capacity.
+	measure 'Scenario utilization' = DIVIDE([Passenger segments],[Scenario seats])
+		lineageTag: 9b868c78-5fc7-53c4-a15d-6a6096922a60
+		displayFolder: Scenario
+		formatString: 0.0%
+
+	/// Hypothetical available seats minus observed passengers; not a sales forecast.
+	measure 'Scenario capacity gap' = [Scenario seats]-[Passenger segments]
+		lineageTag: 657cbd2d-19df-5b0c-9104-df9e410e2c1f
+		displayFolder: Scenario
+		formatString: #,0
+
+	/// Capacity arithmetic only; no profit or schedule recommendation.
+	measure 'Scenario feasibility' = IF([Scenario utilization]>1,"Infeasible at unchanged traffic","Arithmetic capacity sufficient; demand response unknown")
+		lineageTag: 7564ff40-4039-5948-80f0-4ddd6a31e70a
+		displayFolder: Scenario
+
+	/// Dynamic title naming current comparison universe.
+	measure 'Capacity title' = "Demand served and capacity | " & SELECTEDVALUE(DimCarrier[CarrierName],"all carriers")
+		lineageTag: 1722624e-afa5-5fb0-81e7-1acbf1db7691
+		displayFolder: Formatting
+
+	partition FactSegment = m
+		mode: import
+		source =
+			let
+			    Root = if Text.Trim(DataRoot) = "" then error "Set the DataRoot parameter to the extracted portfolio folder before refreshing." else Text.TrimEnd(DataRoot, {"/", "\"}),
+			    Source = Csv.Document(File.Contents(Root & "/03_International_Route_Demand_and_Capacity/data/model/FactSegment.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+			    Typed = Table.TransformColumnTypes(Nulls, {{"SegmentKey", type text}, {"MonthDate", type date}, {"CarrierID", Int64.Type}, {"CarrierEntity", type text}, {"RouteKey", type text}, {"AircraftType", Int64.Type}, {"AircraftConfig", Int64.Type}, {"ServiceClass", type text}, {"Passengers", Int64.Type}, {"Seats", Int64.Type}, {"DeparturesPerformed", Int64.Type}, {"DeparturesScheduled", Int64.Type}, {"DistanceMiles", type number}, {"PassengerMiles", type number}, {"SeatMiles", type number}, {"ZeroSeatsFlag", Int64.Type}, {"SourceFile", type text}, {"SourceRow", Int64.Type}}, "en-US")
+			in
+			    Typed

@@ -1,0 +1,272 @@
+{
+  "3": {
+    "DimCarrier": {
+      "rows": 147,
+      "key": "CarrierID",
+      "grain": "One stable DOT carrier ID; latest label within snapshot",
+      "columns": [
+        {
+          "name": "CarrierID",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "Carrier",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "CarrierName",
+          "type": "string",
+          "nulls": 0
+        }
+      ],
+      "csv_bytes": 4799
+    },
+    "DimRoute": {
+      "rows": 5503,
+      "key": "RouteKey",
+      "grain": "One directional international segment with US endpoint",
+      "columns": [
+        {
+          "name": "RouteKey",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "OriginAirportID",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "Origin",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "OriginCity",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "OriginCountry",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "DestinationAirportID",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "Destination",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "DestinationCity",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "DestinationCountry",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "Route",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "Direction",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "DohaRoute",
+          "type": "string",
+          "nulls": 0
+        }
+      ],
+      "csv_bytes": 744039
+    },
+    "DimDate": {
+      "rows": 1096,
+      "key": "Date",
+      "grain": "One calendar day; fact uses first of each month",
+      "columns": [
+        {
+          "name": "Date",
+          "type": "dateTime",
+          "nulls": 0
+        },
+        {
+          "name": "Year",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "MonthNumber",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "MonthName",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "YearMonth",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "Quarter",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "DayOfWeek",
+          "type": "string",
+          "nulls": 0
+        }
+      ],
+      "csv_bytes": 45428
+    },
+    "FactSegment": {
+      "rows": 236326,
+      "key": "SegmentKey",
+      "grain": "Month x carrier entity x directional segment x aircraft type/config x class",
+      "columns": [
+        {
+          "name": "SegmentKey",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "MonthDate",
+          "type": "dateTime",
+          "nulls": 0
+        },
+        {
+          "name": "CarrierID",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "CarrierEntity",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "RouteKey",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "AircraftType",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "AircraftConfig",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "ServiceClass",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "Passengers",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "Seats",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "DeparturesPerformed",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "DeparturesScheduled",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "DistanceMiles",
+          "type": "double",
+          "nulls": 0
+        },
+        {
+          "name": "PassengerMiles",
+          "type": "double",
+          "nulls": 0
+        },
+        {
+          "name": "SeatMiles",
+          "type": "double",
+          "nulls": 0
+        },
+        {
+          "name": "ZeroSeatsFlag",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "SourceFile",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "SourceRow",
+          "type": "int64",
+          "nulls": 0
+        }
+      ],
+      "csv_bytes": 37642080
+    },
+    "CapacityScenario": {
+      "rows": 5,
+      "key": "Scenario",
+      "grain": "Disconnected analyst assumptions, not observed data",
+      "columns": [
+        {
+          "name": "Scenario",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "CapacityChange",
+          "type": "double",
+          "nulls": 0
+        }
+      ],
+      "csv_bytes": 120
+    },
+    "ReportNotes": {
+      "rows": 9,
+      "key": "Topic",
+      "grain": "One report methodology or catalogue note",
+      "columns": [
+        {
+          "name": "Topic",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "Detail",
+          "type": "string",
+          "nulls": 0
+        }
+      ],
+      "csv_bytes": 1178
+    }
+  }
+}

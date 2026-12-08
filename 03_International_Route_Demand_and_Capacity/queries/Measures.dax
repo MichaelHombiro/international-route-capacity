@@ -1,0 +1,55 @@
+// Reference definitions. Measures are already in the TMDL model.
+
+// Observed passengers carried on non-stop segments, not unique travellers or unconstrained demand.
+Passenger segments = SUM(FactSegment[Passengers])
+
+// Period total seats; never multiplied by departures.
+Available seats = SUM(FactSegment[Seats])
+
+// Source period total departures performed.
+Departures performed = SUM(FactSegment[DeparturesPerformed])
+
+// Ratio of period passenger totals to period seat totals; never an average of row percentages.
+Seat utilization = DIVIDE([Passenger segments],[Available seats])
+
+// Passenger miles / available seat miles using statute miles.
+Distance weighted load factor = DIVIDE(SUM(FactSegment[PassengerMiles]),SUM(FactSegment[SeatMiles]))
+
+// Records at full source segment grain after service/configuration scope filters.
+Source segment rows = COUNTROWS(FactSegment)
+
+// Rows with zero seats retained for transparency; zero aggregate denominator returns blank.
+Zero seat rows = SUM(FactSegment[ZeroSeatsFlag])
+
+// Prior-year same calendar date selection. Use year/month slicers, not arbitrary individual-day ranges.
+Passenger segments prior year = CALCULATE([Passenger segments],DATEADD(DimDate[Date],-1,YEAR))
+
+// Prior-year seats for identical selected calendar months.
+Available seats prior year = CALCULATE([Available seats],DATEADD(DimDate[Date],-1,YEAR))
+
+// Counts selected months with records in prior-year scope. Missing carrier-route months prevent a full-period growth value.
+Comparable month count = VAR CurrentMonths=VALUES(FactSegment[MonthDate]) RETURN SUMX(CurrentMonths,VAR PriorMonth=EDATE(FactSegment[MonthDate],-12) RETURN IF(CALCULATE(COUNTROWS(FactSegment),REMOVEFILTERS(DimDate),REMOVEFILTERS(FactSegment[MonthDate]),TREATAS({PriorMonth},FactSegment[MonthDate]))>0,1,0))
+
+// Same-month traffic growth; blank if prior-period records are incomplete in the selected carrier-route scope.
+Passenger growth YoY = IF([Comparable month count]=DISTINCTCOUNT(FactSegment[MonthDate]) && [Comparable month count]>0,DIVIDE([Passenger segments]-[Passenger segments prior year],[Passenger segments prior year]))
+
+// Same-month seat growth with comparable-period coverage guard.
+Seat growth YoY = IF([Comparable month count]=DISTINCTCOUNT(FactSegment[MonthDate]) && [Comparable month count]>0,DIVIDE([Available seats]-[Available seats prior year],[Available seats prior year]))
+
+// Disconnected, explicitly hypothetical seat-capacity change; default zero.
+Scenario capacity change = SELECTEDVALUE(CapacityScenario[CapacityChange],0)
+
+// Hypothetical seats; no forecast of traffic response.
+Scenario seats = [Available seats] * (1+[Scenario capacity change])
+
+// Assumes unchanged observed passenger segments. Values above 100% flag infeasible capacity.
+Scenario utilization = DIVIDE([Passenger segments],[Scenario seats])
+
+// Hypothetical available seats minus observed passengers; not a sales forecast.
+Scenario capacity gap = [Scenario seats]-[Passenger segments]
+
+// Capacity arithmetic only; no profit or schedule recommendation.
+Scenario feasibility = IF([Scenario utilization]>1,"Infeasible at unchanged traffic","Arithmetic capacity sufficient; demand response unknown")
+
+// Dynamic title naming current comparison universe.
+Capacity title = "Demand served and capacity | " & SELECTEDVALUE(DimCarrier[CarrierName],"all carriers")

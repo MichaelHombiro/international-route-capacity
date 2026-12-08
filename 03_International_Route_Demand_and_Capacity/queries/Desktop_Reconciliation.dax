@@ -1,0 +1,10 @@
+// Run in Power BI Desktop DAX query view after refresh; compare validation reports.
+EVALUATE
+ROW(
+    "Passenger segments", [Passenger segments],
+    "Available seats", [Available seats],
+    "Departures performed", [Departures performed],
+    "Seat utilization", [Seat utilization],
+    "Distance weighted load factor", [Distance weighted load factor],
+    "Source segment rows", [Source segment rows]
+)

@@ -1,0 +1,60 @@
+table DimDate
+	lineageTag: 37532656-9e43-536b-9717-00e092112be3
+	dataCategory: Time
+
+	column 'Date'
+		dataType: dateTime
+		lineageTag: acb40e80-cb15-5e50-b1fa-3f4f4c63707a
+		summarizeBy: none
+		sourceColumn: Date
+		isKey
+		formatString: yyyy-mm-dd
+
+	column 'Year'
+		dataType: int64
+		lineageTag: dc4395b4-5b56-5c0f-8733-8f38717eb9a6
+		summarizeBy: none
+		sourceColumn: Year
+
+	column 'MonthNumber'
+		dataType: int64
+		lineageTag: 3fe47dce-02fb-5adc-ae1e-457da4a86cf6
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+	column 'MonthName'
+		dataType: string
+		lineageTag: b71e04fd-b6a0-5d40-b2e5-2ef683d10297
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: MonthNumber
+
+	column 'YearMonth'
+		dataType: string
+		lineageTag: 7d35d597-0547-5391-ad2b-2b3de3ecd77a
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column 'Quarter'
+		dataType: string
+		lineageTag: 2472f0a4-5015-599c-8802-15ca4af199f8
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column 'DayOfWeek'
+		dataType: string
+		lineageTag: cff5a1ee-6301-5757-9732-96899f60e64c
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+
+	partition DimDate = m
+		mode: import
+		source =
+			let
+			    Root = if Text.Trim(DataRoot) = "" then error "Set the DataRoot parameter to the extracted portfolio folder before refreshing." else Text.TrimEnd(DataRoot, {"/", "\"}),
+			    Source = Csv.Document(File.Contents(Root & "/03_International_Route_Demand_and_Capacity/data/model/DimDate.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+			    Typed = Table.TransformColumnTypes(Nulls, {{"Date", type date}, {"Year", Int64.Type}, {"MonthNumber", Int64.Type}, {"MonthName", type text}, {"YearMonth", type text}, {"Quarter", type text}, {"DayOfWeek", type text}}, "en-US")
+			in
+			    Typed

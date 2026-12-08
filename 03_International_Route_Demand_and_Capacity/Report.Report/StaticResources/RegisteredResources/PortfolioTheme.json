@@ -1,0 +1,63 @@
+{
+  "name": "PortfolioTheme.json",
+  "dataColors": [
+    "#6B1738",
+    "#2D7065",
+    "#AB7891",
+    "#7A8799",
+    "#BF9B49",
+    "#47617E"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#24262B",
+  "tableAccent": "#6B1738",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 13,
+      "color": "#24262B"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12,
+      "color": "#24262B"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#24262B"
+    },
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 28,
+      "color": "#6B1738"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": true
+          }
+        ]
+      }
+    }
+  }
+}

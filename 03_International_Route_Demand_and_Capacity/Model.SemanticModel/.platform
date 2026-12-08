@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "03_International_Route_Demand_and_Capacity"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "586c0e20-c4a3-5838-be77-c85915ec865f"
+  }
+}

@@ -1,0 +1,44 @@
+SourceField,DisplayName,OfficialDescription
+DEPARTURES_SCHEDULED,DepScheduled,Departures Scheduled
+DEPARTURES_PERFORMED,DepPerformed,Departures Performed
+PAYLOAD,Payload,Available Payload (pounds)
+SEATS,Seats,Available Seats
+PASSENGERS,Passengers,Non-Stop Segment Passengers Transported
+FREIGHT,Freight,Non-Stop Segment Freight Transported (pounds)
+MAIL,Mail,Non-Stop Segment Mail Transported (pounds)
+DISTANCE,Distance,Distance between airports (miles)
+RAMP_TO_RAMP,RampTime,Ramp to Ramp Time (minutes)
+AIR_TIME,AirTime,Airborne Time (minutes)
+UNIQUE_CARRIER,UniqueCarrier,"Unique Carrier Code. When the same code has been used by multiple carriers, a numeric suffix is used for earlier users, for example, PA, PA(1), PA(2). Use this field for analysis across a range of years."
+AIRLINE_ID,AirlineID,"An identification number assigned by US DOT to identify a unique airline (carrier). A unique airline (carrier) is defined as one holding and reporting under the same DOT certificate regardless of its Code, Name, or holding company/corporation."
+UNIQUE_CARRIER_NAME,UniqueCarrierName,"Unique Carrier Name. When the same name has been used by multiple carriers, a numeric suffix is used for earlier users, for example, Air Caribbean, Air Caribbean (1)."
+UNIQUE_CARRIER_ENTITY,UniqCarrierEntity,Unique Entity for a Carrier's Operation Region.
+REGION,CarrierRegion,Carrier's Operation Region. Carriers Report Data by Operation Region
+CARRIER,Carrier,"Code assigned by IATA and commonly used to identify a carrier. As the same code may have been assigned to different carriers over time, the code is not always unique. For analysis, use the Unique Carrier Code."
+CARRIER_NAME,CarrierName,Carrier Name
+CARRIER_GROUP,CarrierGroup,Carrier Group Code.  Used in Legacy Analysis
+CARRIER_GROUP_NEW,CarrierGroupNew,Carrier Group New
+ORIGIN_AIRPORT_ID,OriginAirportID,"Origin Airport, Airport ID. An identification number assigned by US DOT to identify a unique airport.  Use this field for airport analysis across a range of years because an airport can change its airport code and airport codes can be reused."
+ORIGIN_AIRPORT_SEQ_ID,OriginAirportSeqID,"Origin Airport, Airport Sequence ID. An identification number assigned by US DOT to identify a unique airport at a given point of time.  Airport attributes, such as airport name or coordinates, may change over time."
+ORIGIN_CITY_MARKET_ID,OriginCityMarketID,"Origin Airport, City Market ID. City Market ID is an identification number assigned by US DOT to identify a city market.  Use this field to consolidate airports serving the same city market."
+ORIGIN,Origin,Origin Airport
+ORIGIN_CITY_NAME,OriginCityName,Origin City
+ORIGIN_COUNTRY,OriginCountry,"Origin Airport, Country"
+ORIGIN_COUNTRY_NAME,OriginCountryName,"Origin Airport, Country Name"
+ORIGIN_WAC,OriginWac,"Origin Airport, World Area Code"
+DEST_AIRPORT_ID,DestAirportID,"Destination Airport, Airport ID. An identification number assigned by US DOT to identify a unique airport.  Use this field for airport analysis across a range of years because an airport can change its airport code and airport codes can be reused."
+DEST_AIRPORT_SEQ_ID,DestAirportSeqID,"Destination Airport, Airport Sequence ID. An identification number assigned by US DOT to identify a unique airport at a given point of time.  Airport attributes, such as airport name or coordinates, may change over time."
+DEST_CITY_MARKET_ID,DestCityMarketID,"Destination Airport, City Market ID. City Market ID is an identification number assigned by US DOT to identify a city market.  Use this field to consolidate airports serving the same city market."
+DEST,Dest,Destination Airport
+DEST_CITY_NAME,DestCityName,Destination City
+DEST_COUNTRY,DestCountry,"Destination Airport, Country"
+DEST_COUNTRY_NAME,DestCountryName,"Destination Airport, Country Name"
+DEST_WAC,DestWac,"Destination Airport, World Area Code"
+AIRCRAFT_GROUP,AircraftGroup,Aircraft Group
+AIRCRAFT_TYPE,AircraftType,Aircraft Type
+AIRCRAFT_CONFIG,AircraftConfig,Aircraft Configuration
+YEAR,Year,Year
+QUARTER,Quarter,Quarter
+MONTH,Month,Month
+DISTANCE_GROUP,DistanceGroup,"Distance Intervals, every 500 Miles, for Flight Segment"
+CLASS,Class,Service Class

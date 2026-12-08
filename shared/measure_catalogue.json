@@ -1,0 +1,130 @@
+{
+  "3": [
+    {
+      "name": "Passenger segments",
+      "expression": "SUM(FactSegment[Passengers])",
+      "formatString": "#,0",
+      "description": "Observed passengers carried on non-stop segments, not unique travellers or unconstrained demand.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "Available seats",
+      "expression": "SUM(FactSegment[Seats])",
+      "formatString": "#,0",
+      "description": "Period total seats; never multiplied by departures.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "Departures performed",
+      "expression": "SUM(FactSegment[DeparturesPerformed])",
+      "formatString": "#,0",
+      "description": "Source period total departures performed.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "Seat utilization",
+      "expression": "DIVIDE([Passenger segments],[Available seats])",
+      "formatString": "0.0%",
+      "description": "Ratio of period passenger totals to period seat totals; never an average of row percentages.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "Distance weighted load factor",
+      "expression": "DIVIDE(SUM(FactSegment[PassengerMiles]),SUM(FactSegment[SeatMiles]))",
+      "formatString": "0.0%",
+      "description": "Passenger miles / available seat miles using statute miles.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "Source segment rows",
+      "expression": "COUNTROWS(FactSegment)",
+      "formatString": "#,0",
+      "description": "Records at full source segment grain after service/configuration scope filters.",
+      "displayFolder": "Quality"
+    },
+    {
+      "name": "Zero seat rows",
+      "expression": "SUM(FactSegment[ZeroSeatsFlag])",
+      "formatString": "#,0",
+      "description": "Rows with zero seats retained for transparency; zero aggregate denominator returns blank.",
+      "displayFolder": "Quality"
+    },
+    {
+      "name": "Passenger segments prior year",
+      "expression": "CALCULATE([Passenger segments],DATEADD(DimDate[Date],-1,YEAR))",
+      "formatString": "#,0",
+      "description": "Prior-year same calendar date selection. Use year/month slicers, not arbitrary individual-day ranges.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "Available seats prior year",
+      "expression": "CALCULATE([Available seats],DATEADD(DimDate[Date],-1,YEAR))",
+      "formatString": "#,0",
+      "description": "Prior-year seats for identical selected calendar months.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "Comparable month count",
+      "expression": "VAR CurrentMonths=VALUES(FactSegment[MonthDate]) RETURN SUMX(CurrentMonths,VAR PriorMonth=EDATE(FactSegment[MonthDate],-12) RETURN IF(CALCULATE(COUNTROWS(FactSegment),REMOVEFILTERS(DimDate),REMOVEFILTERS(FactSegment[MonthDate]),TREATAS({PriorMonth},FactSegment[MonthDate]))>0,1,0))",
+      "formatString": "#,0",
+      "description": "Counts selected months with records in prior-year scope. Missing carrier-route months prevent a full-period growth value.",
+      "displayFolder": "Quality"
+    },
+    {
+      "name": "Passenger growth YoY",
+      "expression": "IF([Comparable month count]=DISTINCTCOUNT(FactSegment[MonthDate]) && [Comparable month count]>0,DIVIDE([Passenger segments]-[Passenger segments prior year],[Passenger segments prior year]))",
+      "formatString": "0.0%",
+      "description": "Same-month traffic growth; blank if prior-period records are incomplete in the selected carrier-route scope.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "Seat growth YoY",
+      "expression": "IF([Comparable month count]=DISTINCTCOUNT(FactSegment[MonthDate]) && [Comparable month count]>0,DIVIDE([Available seats]-[Available seats prior year],[Available seats prior year]))",
+      "formatString": "0.0%",
+      "description": "Same-month seat growth with comparable-period coverage guard.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "Scenario capacity change",
+      "expression": "SELECTEDVALUE(CapacityScenario[CapacityChange],0)",
+      "formatString": "+0%;-0%;0%",
+      "description": "Disconnected, explicitly hypothetical seat-capacity change; default zero.",
+      "displayFolder": "Scenario"
+    },
+    {
+      "name": "Scenario seats",
+      "expression": "[Available seats] * (1+[Scenario capacity change])",
+      "formatString": "#,0",
+      "description": "Hypothetical seats; no forecast of traffic response.",
+      "displayFolder": "Scenario"
+    },
+    {
+      "name": "Scenario utilization",
+      "expression": "DIVIDE([Passenger segments],[Scenario seats])",
+      "formatString": "0.0%",
+      "description": "Assumes unchanged observed passenger segments. Values above 100% flag infeasible capacity.",
+      "displayFolder": "Scenario"
+    },
+    {
+      "name": "Scenario capacity gap",
+      "expression": "[Scenario seats]-[Passenger segments]",
+      "formatString": "#,0",
+      "description": "Hypothetical available seats minus observed passengers; not a sales forecast.",
+      "displayFolder": "Scenario"
+    },
+    {
+      "name": "Scenario feasibility",
+      "expression": "IF([Scenario utilization]>1,\"Infeasible at unchanged traffic\",\"Arithmetic capacity sufficient; demand response unknown\")",
+      "formatString": "",
+      "description": "Capacity arithmetic only; no profit or schedule recommendation.",
+      "displayFolder": "Scenario"
+    },
+    {
+      "name": "Capacity title",
+      "expression": "\"Demand served and capacity | \" & SELECTEDVALUE(DimCarrier[CarrierName],\"all carriers\")",
+      "formatString": "",
+      "description": "Dynamic title naming current comparison universe.",
+      "displayFolder": "Formatting"
+    }
+  ]
+}

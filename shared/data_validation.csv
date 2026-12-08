@@ -1,0 +1,15 @@
+project,check,status,detail
+3,Natural segment grain unique,PASS,"['YEAR', 'MONTH', 'AIRLINE_ID', 'UNIQUE_CARRIER_ENTITY', 'ORIGIN_AIRPORT_ID', 'DEST_AIRPORT_ID', 'AIRCRAFT_TYPE', 'AIRCRAFT_CONFIG', 'CLASS']"
+3,36 source months present,PASS,
+3,No negative traffic or capacity,PASS,
+3,At least one US endpoint,PASS,
+3,DimCarrier key unique and present,PASS,
+3,DimRoute key unique and present,PASS,
+3,DimDate key unique and present,PASS,
+3,FactSegment key unique and present,PASS,
+3,CapacityScenario key unique and present,PASS,
+3,Raw SQL reconciliation: passengers,PASS,prepared=752488096 raw_sql=752488096.0
+3,Raw SQL reconciliation: seats,PASS,prepared=917567402 raw_sql=917567402.0
+3,Raw SQL reconciliation: departures,PASS,prepared=4733701 raw_sql=4733701.0
+3,Raw SQL reconciliation: utilization,PASS,prepared=0.8200902673305737 raw_sql=0.8200902673305737
+3,Raw SQL reconciliation: load_factor,PASS,prepared=0.8249022362989009 raw_sql=0.8249022362989009

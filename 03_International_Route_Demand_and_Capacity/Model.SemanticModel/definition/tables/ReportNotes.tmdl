@@ -1,0 +1,27 @@
+table ReportNotes
+	lineageTag: d066bbbb-e99f-5e1e-85c4-4ee77c61ec01
+
+	column 'Topic'
+		dataType: string
+		lineageTag: fbe4034f-1739-590a-8cf6-143883bf3f93
+		summarizeBy: none
+		sourceColumn: Topic
+		isKey
+
+	column 'Detail'
+		dataType: string
+		lineageTag: 7993cc26-a1f7-5ac0-9f7b-cf8b2fd7e332
+		summarizeBy: none
+		sourceColumn: Detail
+
+	partition ReportNotes = m
+		mode: import
+		source =
+			let
+			    Root = if Text.Trim(DataRoot) = "" then error "Set the DataRoot parameter to the extracted portfolio folder before refreshing." else Text.TrimEnd(DataRoot, {"/", "\"}),
+			    Source = Csv.Document(File.Contents(Root & "/03_International_Route_Demand_and_Capacity/data/model/ReportNotes.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+			    Typed = Table.TransformColumnTypes(Nulls, {{"Topic", type text}, {"Detail", type text}}, "en-US")
+			in
+			    Typed

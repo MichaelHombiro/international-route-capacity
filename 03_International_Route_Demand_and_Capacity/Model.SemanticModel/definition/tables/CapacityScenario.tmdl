@@ -1,0 +1,27 @@
+table CapacityScenario
+	lineageTag: 63365375-5423-507d-8f47-5bbff9620ecd
+
+	column 'Scenario'
+		dataType: string
+		lineageTag: ad28ec8b-0369-553f-a4ea-31860298e14a
+		summarizeBy: none
+		sourceColumn: Scenario
+		isKey
+
+	column 'CapacityChange'
+		dataType: double
+		lineageTag: efbc71ee-7e10-55e5-a09c-3d8c716118aa
+		summarizeBy: none
+		sourceColumn: CapacityChange
+
+	partition CapacityScenario = m
+		mode: import
+		source =
+			let
+			    Root = if Text.Trim(DataRoot) = "" then error "Set the DataRoot parameter to the extracted portfolio folder before refreshing." else Text.TrimEnd(DataRoot, {"/", "\"}),
+			    Source = Csv.Document(File.Contents(Root & "/03_International_Route_Demand_and_Capacity/data/model/CapacityScenario.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+			    Typed = Table.TransformColumnTypes(Nulls, {{"Scenario", type text}, {"CapacityChange", type number}}, "en-US")
+			in
+			    Typed

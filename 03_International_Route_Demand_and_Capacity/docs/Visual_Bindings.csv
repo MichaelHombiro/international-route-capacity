@@ -1,0 +1,32 @@
+Page,VisualType,Title,Bindings,VisualID,X,Y,Width,Height
+Executive view,card,,"{""Values"": [""FactSegment.Departures performed""]}",f15c3fb641c6534fbb0e,649.0,200,294.5,94
+Executive view,lineChart,Passengers and available seats by month,"{""Category"": [""DimDate.YearMonth""], ""Y"": [""FactSegment.Passenger segments"", ""FactSegment.Available seats""], ""Tooltips"": [""FactSegment.Seat utilization"", ""FactSegment.Distance weighted load factor""]}",ee2201c8554859f8887f,24.0,318,760.0,357
+Executive view,card,,"{""Values"": [""FactSegment.Passenger segments""]}",86c051322aa95aacb51a,24.0,200,294.5,94
+Executive view,tableEx,Utilization definitions,"{""Values"": [""FactSegment.Seat utilization"", ""FactSegment.Distance weighted load factor""]}",eab09c347585516e884c,808.0,535,448.0,140
+Executive view,card,,"{""Values"": [""FactSegment.Available seats""]}",ff003fa0f6a859328de9,336.5,200,294.5,94
+Executive view,card,,"{""Values"": [""FactSegment.Seat utilization""]}",647188e8f41b552fbf94,961.5,200,294.5,94
+Executive view,slicer,,"{""Values"": [""DimRoute.Direction""]}",3106ab05d820572aaad7,378.6666666666667,104,338.6666666666667,80
+Executive view,tableEx,Same-period movement,"{""Values"": [""FactSegment.Passenger growth YoY"", ""FactSegment.Seat growth YoY"", ""FactSegment.Comparable month count""]}",7412b96bb44c5abeb6ab,808.0,318,448.0,190
+Executive view,slicer,,"{""Values"": [""DimRoute.OriginCountry""]}",db3b4d54923a5040ad1e,733.3333333333334,104,338.6666666666667,80
+Executive view,slicer,,"{""Values"": [""DimCarrier.CarrierName""]}",267ba2e6dcd75d41b8b1,24.0,104,338.6666666666667,80
+Qatar-US routes,slicer,,"{""Values"": [""DimRoute.Direction""]}",79de5ecfa1c959e582f2,378.6666666666667,104,338.6666666666667,80
+Qatar-US routes,card,,"{""Values"": [""FactSegment.Seat utilization""]}",a9601a5c8e465d9599ec,649.0,200,294.5,94
+Qatar-US routes,card,,"{""Values"": [""FactSegment.Departures performed""]}",b777c9ec5d4359ed91ac,961.5,200,294.5,94
+Qatar-US routes,lineChart,Doha-U.S. traffic and seats,"{""Category"": [""DimDate.YearMonth""], ""Y"": [""FactSegment.Passenger segments"", ""FactSegment.Available seats""], ""Tooltips"": [""FactSegment.Seat utilization""]}",5e9694abeb515f3e9a92,24.0,318,680.0,357
+Qatar-US routes,pivotTable,Route evidence,"{""Values"": [""FactSegment.Passenger segments"", ""FactSegment.Seat utilization"", ""FactSegment.Departures performed""], ""Rows"": [""DimRoute.Route""]}",738f99b02960533fa28e,728.0,318,528.0,357
+Qatar-US routes,card,,"{""Values"": [""FactSegment.Passenger segments""]}",ef6aeecad3a95ad0894b,24.0,200,294.5,94
+Qatar-US routes,card,,"{""Values"": [""FactSegment.Available seats""]}",056bdc67ed23539c9bc4,336.5,200,294.5,94
+Qatar-US routes,slicer,,"{""Values"": [""DimRoute.Route""]}",611f87feade8556d83f0,733.3333333333334,104,338.6666666666667,80
+Qatar-US routes,slicer,,"{""Values"": [""DimDate.Year""]}",3deb3e18a2b35196b9a6,24.0,104,338.6666666666667,80
+Demand and capacity,slicer,,"{""Values"": [""DimDate.Year""]}",fc01c96af5725590bf50,378.6666666666667,104,338.6666666666667,80
+Demand and capacity,slicer,,"{""Values"": [""CapacityScenario.Scenario""]}",c68c7519977b50268ce9,733.3333333333334,104,338.6666666666667,80
+Demand and capacity,card,,"{""Values"": [""FactSegment.Scenario seats""]}",0ea0f649dbe956d2b2d4,649.0,200,294.5,94
+Demand and capacity,card,,"{""Values"": [""FactSegment.Available seats""]}",58f35c5d964856448cef,336.5,200,294.5,94
+Demand and capacity,card,,"{""Values"": [""FactSegment.Passenger segments""]}",40f42f25793354ff99ed,24.0,200,294.5,94
+Demand and capacity,lineChart,,"{""Category"": [""DimDate.MonthName""], ""Y"": [""FactSegment.Seat utilization""], ""Tooltips"": [""FactSegment.Passenger segments"", ""FactSegment.Available seats""]}",5ac2fddf48265d6a9974,24.0,318,700.0,357
+Demand and capacity,card,,"{""Values"": [""FactSegment.Scenario utilization""]}",53ffe97e382a5812b242,961.5,200,294.5,94
+Demand and capacity,slicer,,"{""Values"": [""DimCarrier.CarrierName""]}",4c2a1f6de9a95e0a8d1f,24.0,104,338.6666666666667,80
+Demand and capacity,tableEx,Explicit scenario assumptions,"{""Values"": [""FactSegment.Scenario capacity change"", ""FactSegment.Scenario capacity gap"", ""FactSegment.Scenario feasibility""]}",4f6e4ead5dc958998a8b,748.0,318,508.0,205
+Catalogue and quality,tableEx,Data-product catalogue and method,"{""Values"": [""ReportNotes.Topic"", ""ReportNotes.Detail""]}",6c33f4bea9005be2884b,24.0,110,1232.0,440
+Catalogue and quality,card,,"{""Values"": [""FactSegment.Zero seat rows""]}",ec5c9ed59e3056acbd8e,440.0,575,390.0,110
+Catalogue and quality,card,,"{""Values"": [""FactSegment.Source segment rows""]}",f47b84a4e5c754489675,24.0,575,390.0,110

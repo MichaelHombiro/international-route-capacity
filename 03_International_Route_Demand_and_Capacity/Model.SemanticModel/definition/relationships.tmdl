@@ -1,0 +1,20 @@
+relationship 4bee9f77-5cb0-520d-898b-c4d4008b8145
+	fromColumn: FactSegment.'MonthDate'
+	toColumn: DimDate.'Date'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 1f7862aa-00df-55bc-bcaf-716b70852a3a
+	fromColumn: FactSegment.'CarrierID'
+	toColumn: DimCarrier.'CarrierID'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship b2cb7b6e-d54c-54b1-a963-984c4a84c27d
+	fromColumn: FactSegment.'RouteKey'
+	toColumn: DimRoute.'RouteKey'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
